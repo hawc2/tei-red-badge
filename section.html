@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Red Badge of Courage — TEI Critical Edition</title>
+  <script src="https://cdn.jsdelivr.net/npm/CETEIcean@1.9.5/dist/CETEI.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="reader">
+
+  <nav id="top-nav">
+    <a href="index.html" class="nav-home">Red Badge of Courage</a>
+    <div class="nav-sections" id="nav-sections"></div>
+  </nav>
+
+  <header id="section-header">
+    <span class="section-label" id="section-label"></span>
+    <h1 id="section-title"></h1>
+    <p class="section-chapters" id="section-range"></p>
+  </header>
+
+  <div id="controls">
+    <div class="control-group">
+      <label class="toggle">
+        <input type="checkbox" id="toggle-entities" checked>
+        <span>Named Entities</span>
+      </label>
+      <label class="toggle">
+        <input type="checkbox" id="toggle-apparatus" checked>
+        <span>Variant Readings</span>
+      </label>
+      <label class="toggle">
+        <input type="checkbox" id="toggle-regularize">
+        <span>Regularize Dialect</span>
+      </label>
+    </div>
+    <div class="chapter-links" id="chapter-links"></div>
+  </div>
+
+  <main id="tei-container"></main>
+
+  <nav class="section-pager" id="section-pager"></nav>
+
+  <footer>
+    <p>Base text: 1895 D. Appleton &amp; Company first edition, via
+      <a href="https://www.gutenberg.org/ebooks/73" target="_blank" rel="noopener">Project Gutenberg</a>.
+      Encoded in <a href="https://tei-c.org/guidelines/p5/" target="_blank" rel="noopener">TEI P5</a>,
+      rendered with <a href="https://github.com/TEIC/CETEIcean" target="_blank" rel="noopener">CETEIcean</a>.
+    </p>
+  </footer>
+
+  <div id="tooltip" class="tooltip" role="tooltip" aria-hidden="true"></div>
+
+  <script>
+    // Section definitions
+    const SECTIONS = [
+      { id: 1, label: "Part One",   title: "Before Battle", chapters: [1,2,3,4,5] },
+      { id: 2, label: "Part Two",   title: "Flight",        chapters: [6,7,8,9,10] },
+      { id: 3, label: "Part Three", title: "Return",        chapters: [11,12,13,14,15,16,17] },
+      { id: 4, label: "Part Four",  title: "Final Stand",   chapters: [18,19,20,21,22,23,24] }
+    ];
+
+    // Get current section from URL
+    const params = new URLSearchParams(window.location.search);
+    const sectionId = parseInt(params.get("s")) || 1;
+    const section = SECTIONS.find(s => s.id === sectionId) || SECTIONS[0];
+
+    // Set header info
+    document.getElementById("section-label").textContent = section.label;
+    document.getElementById("section-title").textContent = section.title;
+    document.title = section.title + " — The Red Badge of Courage";
+    const first = section.chapters[0];
+    const last = section.chapters[section.chapters.length - 1];
+    document.getElementById("section-range").textContent =
+      "Chapter" + (first === last ? " " : "s ") + toRoman(first) +
+      (first === last ? "" : " \u2013 " + toRoman(last));
+
+    // Build section nav
+    const navSections = document.getElementById("nav-sections");
+    SECTIONS.forEach(function(s) {
+      const a = document.createElement("a");
+      a.href = "section.html?s=" + s.id;
+      a.textContent = s.title;
+      if (s.id === sectionId) a.classList.add("active");
+      navSections.appendChild(a);
+    });
+
+    // Build prev/next pager
+    const pager = document.getElementById("section-pager");
+    const prev = SECTIONS.find(s => s.id === sectionId - 1);
+    const next = SECTIONS.find(s => s.id === sectionId + 1);
+    if (prev) {
+      const a = document.createElement("a");
+      a.href = "section.html?s=" + prev.id;
+      a.innerHTML = "&larr; " + prev.title;
+      a.className = "pager-prev";
+      pager.appendChild(a);
+    }
+    if (next) {
+      const a = document.createElement("a");
+      a.href = "section.html?s=" + next.id;
+      a.innerHTML = next.title + " &rarr;";
+      a.className = "pager-next";
+      pager.appendChild(a);
+    }
+
+    // Load TEI
+    const ct = new CETEI();
+    ct.addBehaviors({
+      "tei": {
+        "note": function(e) {
+          const orig = e.querySelector("cetei-original");
+          if (orig) {
+            orig.removeAttribute("hidden");
+            orig.style.display = "inline";
+          }
+        }
+      }
+    });
+
+    ct.getHTML5("red-badge.xml", function(data) {
+      const container = document.getElementById("tei-container");
+      container.appendChild(data);
+
+      // Hide chapters not in this section
+      const allChapters = container.querySelectorAll("tei-div[type='chapter']");
+      allChapters.forEach(function(ch) {
+        const n = parseInt(ch.getAttribute("n"));
+        if (!section.chapters.includes(n)) {
+          ch.style.display = "none";
+        } else {
+          ch.id = "chapter-" + n;
+        }
+      });
+
+      // Build chapter links
+      const chLinks = document.getElementById("chapter-links");
+      section.chapters.forEach(function(n) {
+        const a = document.createElement("a");
+        a.href = "#chapter-" + n;
+        a.textContent = toRoman(n);
+        chLinks.appendChild(a);
+      });
+
+      // Set up interactivity
+      setupToggles();
+      setupTooltips();
+    });
+
+    function setupToggles() {
+      document.getElementById("toggle-entities").addEventListener("change", function(e) {
+        document.body.classList.toggle("hide-entities", !e.target.checked);
+      });
+      document.getElementById("toggle-apparatus").addEventListener("change", function(e) {
+        document.body.classList.toggle("hide-apparatus", !e.target.checked);
+      });
+      document.getElementById("toggle-regularize").addEventListener("change", function(e) {
+        document.body.classList.toggle("show-regularized", e.target.checked);
+      });
+    }
+
+    function setupTooltips() {
+      const tooltip = document.getElementById("tooltip");
+
+      document.querySelectorAll("tei-persName[ref], tei-rs[ref], tei-placeName[ref]").forEach(function(el) {
+        el.addEventListener("mouseenter", function(e) {
+          const ref = el.getAttribute("ref");
+          if (!ref) return;
+          const id = ref.replace("#", "");
+          const target =
+            document.querySelector('tei-person[xml\\:id="' + id + '"], tei-person[id="' + id + '"]') ||
+            document.querySelector('tei-place[xml\\:id="' + id + '"], tei-place[id="' + id + '"]');
+          if (target) {
+            const name = target.querySelector("tei-persName, tei-placeName");
+            const note = target.querySelector("tei-note");
+            tooltip.innerHTML = "<strong>" + (name ? name.textContent : id) + "</strong>" +
+              (note ? "<br>" + note.textContent : "");
+            tooltip.style.left = e.pageX + 12 + "px";
+            tooltip.style.top = e.pageY + 12 + "px";
+            tooltip.classList.add("visible");
+          }
+        });
+        el.addEventListener("mouseleave", function() {
+          tooltip.classList.remove("visible");
+        });
+      });
+    }
+
+    function toRoman(n) {
+      const vals = [[10,"X"],[9,"IX"],[5,"V"],[4,"IV"],[1,"I"]];
+      let s = "";
+      for (const [v, r] of vals) { while (n >= v) { s += r; n -= v; } }
+      return s;
+    }
+
+    // Sticky nav
+    window.addEventListener("scroll", function() {
+      const nav = document.getElementById("top-nav");
+      if (window.scrollY > 10) {
+        nav.classList.add("stuck");
+      } else {
+        nav.classList.remove("stuck");
+      }
+    });
+  </script>
+
+</body>
+</html>

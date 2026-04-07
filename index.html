@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Red Badge of Courage — TEI Critical Edition</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="home">
+
+  <header id="site-header">
+    <h1>The Red Badge of Courage</h1>
+    <p class="subtitle">An Episode of the American Civil War</p>
+    <p class="author">Stephen Crane</p>
+    <p class="edition-note">TEI P5 Critical Edition</p>
+  </header>
+
+  <main class="home-content">
+
+    <section class="about">
+      <p>This electronic critical edition encodes the 1895 D. Appleton &amp; Company first edition
+      of Stephen Crane's <em>The Red Badge of Courage</em>, with apparatus entries recording
+      substantive variants from Crane's manuscript. All twenty-four chapters feature rich semantic
+      encoding: named entities, dialogue attribution, dialect regularization, critical apparatus,
+      and editorial commentary.</p>
+    </section>
+
+    <nav class="section-grid" aria-label="Sections">
+
+      <a href="section.html?s=1" class="section-card">
+        <span class="section-label">Part One</span>
+        <h2>Before Battle</h2>
+        <p class="section-chapters">Chapters I &ndash; V</p>
+        <p class="section-desc">Rumors of movement. Henry Fleming's fears. The regiment marches at last.</p>
+      </a>
+
+      <a href="section.html?s=2" class="section-card">
+        <span class="section-label">Part Two</span>
+        <h2>Flight</h2>
+        <p class="section-chapters">Chapters VI &ndash; X</p>
+        <p class="section-desc">First combat. Henry runs. Jim Conklin's death on the road.</p>
+      </a>
+
+      <a href="section.html?s=3" class="section-card">
+        <span class="section-label">Part Three</span>
+        <h2>Return</h2>
+        <p class="section-chapters">Chapters XI &ndash; XVII</p>
+        <p class="section-desc">The red badge of his shame. Henry rejoins the regiment and fights.</p>
+      </a>
+
+      <a href="section.html?s=4" class="section-card">
+        <span class="section-label">Part Four</span>
+        <h2>Final Stand</h2>
+        <p class="section-chapters">Chapters XVIII &ndash; XXIV</p>
+        <p class="section-desc">The charge. The colors. Over the river, a golden ray of sun.</p>
+      </a>
+
+    </nav>
+
+    <section class="about-encoding">
+      <h3>About This Edition</h3>
+      <div class="about-grid">
+        <div class="about-item">
+          <h4>Base Text</h4>
+          <p>1895 Appleton first edition, via <a href="https://www.gutenberg.org/ebooks/73" target="_blank" rel="noopener">Project Gutenberg</a></p>
+        </div>
+        <div class="about-item">
+          <h4>Witnesses</h4>
+          <p>1895 Appleton (A1895), Crane's manuscript (MS), Bowers/Virginia scholarly edition (VA1982)</p>
+        </div>
+        <div class="about-item">
+          <h4>Encoding</h4>
+          <p><a href="https://tei-c.org/guidelines/p5/" target="_blank" rel="noopener">TEI P5</a>, rendered with <a href="https://github.com/TEIC/CETEIcean" target="_blank" rel="noopener">CETEIcean</a></p>
+        </div>
+        <div class="about-item">
+          <h4>Features</h4>
+          <p>Named entities, dialogue attribution, dialect regularization, critical apparatus, editorial notes</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="colophon">
+      <h3>Editorial Principles</h3>
+      <p>The Gutenberg transcription is preserved verbatim. The apparatus
+      records substantive variants only &mdash; chiefly readings restored from
+      Crane's manuscript that the 1895 edition altered or omitted, including
+      the deleted Chapter XII, the &ldquo;fierce wafer&rdquo; sun image of
+      Chapter IX, and the contested final paragraph. Crane's eye-dialect is
+      preserved in the base reading and paired with a modern regularization;
+      readers can switch between the two from the reader page. Editorial
+      commentary is scoped via <code>resp="#editor"</code> and explains
+      historical context the modern reader needs without intruding on the
+      text. No silent emendations: every departure from A1895 is recorded as
+      either an apparatus entry or a textual note.</p>
+    </section>
+
+    <section class="downloads">
+      <h3>Source &amp; License</h3>
+      <p>The full TEI P5 source is available for download and reuse:</p>
+      <ul class="download-list">
+        <li><a href="red-badge.xml" download>red-badge.xml</a> &mdash; the complete TEI source (≈315&thinsp;KB)</li>
+        <li><a href="README.md">README.md</a> &mdash; project overview, file structure, and methodology</li>
+        <li><a href="LICENSE">LICENSE</a> &mdash; CC BY 4.0 (editorial layer); the base text is public domain</li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Digital Humanities Workshop 2026 &middot; <a href="LICENSE">CC BY 4.0</a></p>
+  </footer>
+
+</body>
+</html>
